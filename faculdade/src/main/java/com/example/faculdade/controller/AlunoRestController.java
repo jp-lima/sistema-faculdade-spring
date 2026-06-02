@@ -21,7 +21,6 @@ public class AlunoRestController{
     List<Aluno> alunosList = Arrays.asList(alunosDao.consultarAlunos()); 
 
     return alunosList; 
-
   }
 
   @PostMapping("api/alunos")

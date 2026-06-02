@@ -48,14 +48,19 @@ public class AlunosDao{
             //Cria efetivamente o Array de retorno
             alunos = new Aluno[total];
             
-			ResultSet rs = query.executeQuery("SELECT nome,matricula,endereco,criado_em  FROM public.tb_alunos");
+			ResultSet rs = query.executeQuery("SELECT nome,matricula, media, materias, endereco,criado_em  FROM public.tb_alunos");
 			
 			int i = 0;
 			while (rs.next()) {
+
+                java.sql.Array materiasArray = rs.getArray("materias");
+                String[] materias = (String[]) materiasArray.getArray();
                 alunos[i] = new Aluno(
                     rs.getString("nome"),
                     rs.getString("endereco"),
                     rs.getInt("matricula"),
+                    rs.getDouble("media"), 
+                    materias, 
                     rs.getString("criado_em")
                 );
                 i++;
@@ -90,7 +95,7 @@ public class AlunosDao{
 	    	
 	    	query.close();
 	    	
-	    	String sql = "INSERT INTO public.tb_alunos (matricula, nome, endereco) VALUES (?, ?, ? )";
+	    	String sql = " INSERT INTO public.tb_alunos (matricula, nome, endereco, media, materias) VALUES (?, ?, ?, 0, ARRAY[]::VARCHAR[])";
 	        PreparedStatement insert = conn.prepareStatement(sql);
 	        
 	        insert.setInt(1, matricula);
