@@ -17,9 +17,9 @@ public class AlunosDao{
 		try {
 			Class.forName("org.postgresql.Driver");
 			Connection conn = DriverManager.getConnection(
-	                "jdbc:postgresql://localhost:5432/postgres",
+	                "jdbc:postgresql://localhost:5432/faculdade",
 	                "postgres",
-	                "postgres"
+	                "Vitor2601"
 	            );
 	        
 	        return conn;
@@ -118,6 +118,37 @@ public class AlunosDao{
   }
 
 
+  public Aluno consultarAlunoPorMatricula(int matricula) {
+	    Aluno aluno = null;
+	    try {
+	        Connection conn = Connection();
+	        PreparedStatement ps = conn.prepareStatement(
+	            "SELECT nome, endereco, matricula, media, materias, criado_em FROM public.tb_alunos WHERE matricula = ?"
+	        );
+	        ps.setInt(1, matricula);
+	        ResultSet rs = ps.executeQuery();
 
+	        if (rs.next()) {
+	            java.sql.Array materiasArray = rs.getArray("materias");
+	            String[] materias = (String[]) materiasArray.getArray();
+	            aluno = new Aluno(
+	                rs.getString("nome"),
+	                rs.getString("endereco"),
+	                rs.getInt("matricula"),
+	                rs.getDouble("media"),
+	                materias,
+	                rs.getString("criado_em")
+	            );
+	        }
+
+	        rs.close();
+	        ps.close();
+	        conn.close();
+
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    }
+	    return aluno;
+	}
 
 }

@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Arrays;
 import com.example.faculdade.entity.Aluno;
 import com.example.faculdade.dto.AlunoDTO;
+import org.springframework.web.bind.annotation.PathVariable;
 
 @RestController 
 public class AlunoRestController{
@@ -34,6 +35,10 @@ public class AlunoRestController{
     return "Aluno recebido";
   }
 
+  @GetMapping("api/alunos/{matricula}")
+  public Aluno getAlunoPorMatricula(@PathVariable int matricula) {
+      return alunosDao.consultarAlunoPorMatricula(matricula);
+  }
 }
 
 

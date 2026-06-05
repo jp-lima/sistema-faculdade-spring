@@ -1,5 +1,4 @@
-package com.example.faculdade.dto; 
-
+package com.example.faculdade.dto;
 
 public class AlunoDTO {
     private String nome;
